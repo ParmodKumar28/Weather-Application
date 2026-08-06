@@ -1,37 +1,43 @@
 import React from "react";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCloudSun } from "@fortawesome/free-solid-svg-icons";
+import { BrowserRouter as Router, Route, Routes, useLocation } from "react-router-dom";
 import CityTable from "./Components/CityTable";
 import WeatherPage from "./Components/WeatherPage";
-import { Link } from "react-router-dom";
+import Navbar from "./Components/Navbar";
+
+// ScrollToTop component to reset scroll position to top on page change
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  React.useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
+
+  return null;
+}
 
 function App() {
   return (
     <Router>
-      {/* Navbar */}
-      <div className="relative bg-gray-100 min-h-screen">
-        {/* Header */}
-        <header className="bg-blue-500 text-white py-4 text-center z-50">
-          <Link to="/">
-            <h1 className="text-2xl font-bold">
-              <FontAwesomeIcon icon={faCloudSun} className="text-4xl mr-2 animate-pulse" /> Weather Forecast App
-            </h1>
-          </Link>
-        </header>
+      <ScrollToTop />
+      <div className="relative bg-[#f8fafc] text-slate-950 min-h-screen selection:bg-blue-600 selection:text-white font-sans overflow-x-hidden">
+        {/* STICKY TOP NAVBAR */}
+        <Navbar />
 
-        {/* Route's */}
-        <div className="relative z-0">
+        {/* Routes Container */}
+        <main className="relative z-10 pb-16">
           <Routes>
-            {/* CityTable route */}
             <Route path="/" element={<CityTable />} />
-            {/* Weather Page route */}
             <Route path="/weather/:lat/:lon" element={<WeatherPage />} />
           </Routes>
-        </div>
+        </main>1
       </div>
     </Router>
   );
 }
 
 export default App;
+
+
+
+
+
