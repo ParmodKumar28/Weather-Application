@@ -10,7 +10,7 @@ const LiveLocationCard = ({ userLocation }) => {
     <div className="max-w-3xl mx-auto mb-6">
       <Link
         to={`/weather/${userLocation.lat}/${userLocation.lon}?name=${encodeURIComponent(userLocation.name || 'My Location')}&country=${encodeURIComponent(userLocation.country || '')}&admin1=${encodeURIComponent(userLocation.state || '')}`}
-        className="liquid-glass-card rounded-2xl p-4 flex items-center justify-between group hover:border-blue-500 shadow-md transition-all"
+        className="liquid-glass-card rounded-2xl p-4 sm: gap-2 flex items-center justify-between group hover:border-blue-500 shadow-md transition-all"
       >
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-blue-500/25 group-hover:scale-105 transition-transform">
