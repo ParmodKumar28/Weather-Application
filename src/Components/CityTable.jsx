@@ -145,41 +145,7 @@ const CityTable = () => {
         return null;
     };
 
-// Determine time of day theme for dynamic background gradients & photography
-const getTimeOfDayGlow = () => {
-  const hour = new Date().getHours();
-  if (hour >= 5 && hour < 11) {
-    // Morning Dawn
-    return {
-      orb1: 'from-amber-300/30 to-sky-300/25',
-      orb2: 'from-sky-300/25 to-blue-200/20',
-      bgImg: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=80'
-    };
-  } else if (hour >= 11 && hour < 17) {
-    // Midday
-    return {
-      orb1: 'from-blue-400/25 to-indigo-300/20',
-      orb2: 'from-sky-300/25 to-amber-200/20',
-      bgImg: 'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=2000&q=80'
-    };
-  } else if (hour >= 17 && hour < 20) {
-    // Sunset
-    return {
-      orb1: 'from-amber-400/30 to-rose-300/25',
-      orb2: 'from-purple-400/25 to-indigo-300/20',
-      bgImg: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=80'
-    };
-  } else {
-    // Night / Twilight
-    return {
-      orb1: 'from-indigo-400/25 to-slate-400/20',
-      orb2: 'from-sky-400/20 to-purple-300/20',
-      bgImg: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2000&q=80'
-    };
-  }
-};
 
-    const timeTheme = getTimeOfDayGlow();
 
     return (
         <WeatherAtmosphereBg condition={userWeatherCondition}>
