@@ -19,7 +19,7 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="relative bg-[#f8fafc] text-slate-950 min-h-screen selection:bg-blue-600 selection:text-white font-sans overflow-x-hidden">
+      <div className="relative text-slate-950 min-h-screen selection:bg-blue-600 selection:text-white font-sans overflow-x-hidden">
         {/* STICKY TOP NAVBAR */}
         <Navbar />
 
@@ -29,7 +29,7 @@ function App() {
             <Route path="/" element={<CityTable />} />
             <Route path="/weather/:lat/:lon" element={<WeatherPage />} />
           </Routes>
-        </main>1
+        </main>
       </div>
     </Router>
   );

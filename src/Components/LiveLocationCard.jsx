@@ -21,7 +21,7 @@ const LiveLocationCard = ({ userLocation }) => {
               <span className="text-base font-extrabold text-slate-950 group-hover:text-blue-600 transition-colors">
                 {userLocation.formatted || userLocation.name || 'Your Live Current Location'}
               </span>
-              <span className="bg-emerald-100 text-emerald-800 text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-full border border-emerald-200">GPS Verified</span>
+              <span className="bg-emerald-100 text-emerald-800 text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-full border border-emerald-200">GPS</span>
             </div>
             <span className="text-xs font-mono-code font-semibold text-slate-600">
               {`${userLocation.lat.toFixed(2)}° N, ${userLocation.lon.toFixed(2)}° E`}

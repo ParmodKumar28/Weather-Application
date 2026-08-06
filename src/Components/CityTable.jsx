@@ -184,20 +184,6 @@ const getTimeOfDayGlow = () => {
     return (
         <WeatherAtmosphereBg condition={userWeatherCondition}>
             <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
-                {!userWeatherCondition && (
-                    <>
-                        {/* DYNAMIC TIME-OF-DAY ATMOSPHERIC BACKGROUND WITH BLUR & LIGHT GLASS OVERLAY */}
-                        <div 
-                          className="fixed inset-0 pointer-events-none z-0 bg-cover bg-center opacity-20 blur-sm transition-all duration-1000"
-                          style={{ backgroundImage: `url(${timeTheme.bgImg})` }}
-                        />
-                        <div className="fixed inset-0 pointer-events-none z-0 bg-gradient-to-b from-white/70 via-slate-50/50 to-white/70 backdrop-blur-xs"></div>
-                        
-                        <div className={`absolute -top-10 right-10 w-96 h-96 bg-gradient-to-tr ${timeTheme.orb1} rounded-full blur-3xl animate-float-glow pointer-events-none z-0`}></div>
-                        <div className={`absolute top-40 -left-10 w-96 h-96 bg-gradient-to-tr ${timeTheme.orb2} rounded-full blur-3xl animate-float-glow pointer-events-none z-0`} style={{ animationDelay: '-4s' }}></div>
-                    </>
-                )}
-
                 <div className="relative z-10">
                 <HeroBanner />
 

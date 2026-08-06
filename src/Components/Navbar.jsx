@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGlobe, faClock } from "@fortawesome/free-solid-svg-icons";
 
 const Navbar = () => {
   const [currentTime, setCurrentTime] = useState(new Date().toLocaleTimeString());
+  const location = useLocation();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -47,13 +48,15 @@ const Navbar = () => {
           </div>
 
           {/* Quick Action Button */}
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 bg-slate-950 hover:bg-blue-600 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm shadow-slate-950/20"
-          >
-            <FontAwesomeIcon icon={faGlobe} className="text-xs" />
-            <span>Browse Directory</span>
-          </Link>
+          {location.pathname !== "/" && (
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 bg-slate-950 hover:bg-blue-600 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm shadow-slate-950/20"
+            >
+              <FontAwesomeIcon icon={faGlobe} className="text-xs" />
+              <span>Home</span>
+            </Link>
+          )}
         </div>
       </div>
     </header>

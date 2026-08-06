@@ -30,7 +30,7 @@ const WeatherAtmosphereBg = ({ condition = '', children }) => {
   }
 
   // Fallback Background Gradient
-  let bgGradientClass = "from-sky-50 via-blue-50 to-amber-50/50";
+  let bgGradientClass = "from-sky-50 via-blue-50 to-slate-100";
   if (isThunderstorm) {
     bgGradientClass = "from-slate-900 via-indigo-950 to-slate-900";
   } else if (isRain) {
@@ -45,10 +45,10 @@ const WeatherAtmosphereBg = ({ condition = '', children }) => {
     <div className={`relative min-h-screen w-full bg-gradient-to-b ${bgGradientClass} overflow-hidden transition-colors duration-700`}>
       {/* 🖼️ HIGH-RES WEATHER PHOTOGRAPHY BACKGROUND LAYER */}
       <div 
-        className="fixed inset-0 pointer-events-none z-0 bg-cover bg-center transition-all duration-1000 opacity-20 blur-xs scale-105"
+        className="fixed inset-0 pointer-events-none z-0 bg-cover bg-center transition-all duration-1000 opacity-15 blur-xs scale-105"
         style={{ backgroundImage: `url(${bgImageUrl})` }}
       />
-      <div className="fixed inset-0 pointer-events-none z-0 bg-gradient-to-b from-white/70 via-slate-50/50 to-white/70 backdrop-blur-xs"></div>
+      <div className="fixed inset-0 pointer-events-none z-0 bg-white/70 backdrop-blur-xs"></div>
 
       {/* ⚡ THUNDERSTORM LIGHTNING FLASH OVERLAY */}
       {isThunderstorm && (
