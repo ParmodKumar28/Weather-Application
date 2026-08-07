@@ -19,12 +19,12 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="relative text-slate-950 min-h-screen selection:bg-blue-600 selection:text-white font-sans overflow-x-hidden">
+      <div className="relative min-h-screen overflow-x-hidden font-sans text-slate-950 selection:bg-blue-600 selection:text-white">
         {/* STICKY TOP NAVBAR */}
         <Navbar />
 
         {/* Routes Container */}
-        <main className="relative z-10 pb-16">
+        <main className="relative z-10">
           <Routes>
             <Route path="/" element={<CityTable />} />
             <Route path="/weather/:lat/:lon" element={<WeatherPage />} />
