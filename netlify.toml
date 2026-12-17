@@ -2,8 +2,21 @@
   publish = "build"
   command = "npm run build"
 
+[build.environment]
+  NODE_VERSION = "22"
+
 # SPA Single Page Application Route Fallback for React Router
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(self), camera=(), microphone=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://public.opendatasoft.com https://api.open-meteo.com https://api.bigdatacloud.net; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
