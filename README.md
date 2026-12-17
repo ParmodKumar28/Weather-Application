@@ -6,7 +6,7 @@ Built as a personal learning project.
 
 ![Home page with city search and results](docs/screenshots/home.png)
 
-![Forecast page for Mumbai](docs/screenshots/forecast.png)
+![Forecast page for Gurgaon](docs/screenshots/forecast.png)
 
 ## Features
 
