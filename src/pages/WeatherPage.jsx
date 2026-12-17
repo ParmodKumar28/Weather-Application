@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faCheck, faLink } from "@fortawesome/free-solid-svg-icons";
+import ForecastSkeleton from "../components/weather/ForecastSkeleton";
 import WeatherBackground from "../components/weather/WeatherBackground";
 import Forecast from "../components/weather/Forecast";
 import { fetchWeather } from "../services/api";
@@ -68,7 +69,7 @@ export default function WeatherPage() {
       );
     }
     if (!weather) {
-      return <div className="card h-64 animate-pulse" role="status" aria-label="Loading weather" />;
+      return <ForecastSkeleton />;
     }
     return <Forecast weather={weather} />;
   };

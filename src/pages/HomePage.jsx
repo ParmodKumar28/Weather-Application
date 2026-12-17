@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import CityDataTable from "../components/cities/CityDataTable";
 import CityGrid from "../components/cities/CityGrid";
+import CityResultsSkeleton from "../components/cities/CityResultsSkeleton";
 import LocationCard from "../components/cities/LocationCard";
 import PopularCities from "../components/cities/PopularCities";
 import SearchInput from "../components/cities/SearchInput";
@@ -30,7 +31,7 @@ export default function HomePage() {
   );
 
   const renderResults = () => {
-    if (loading) return <Message>Loading cities…</Message>;
+    if (loading) return <CityResultsSkeleton viewMode={viewMode} />;
     if (error) return <Message>Couldn't load cities. Check your connection and try again.</Message>;
     if (!cities.length) return <Message>No cities match “{searchTerm}”.</Message>;
 
