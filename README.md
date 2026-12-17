@@ -4,6 +4,8 @@
 
 Built as a personal learning project.
 
+**Live demo:** https://aura-skyy.netlify.app
+
 ![Home page with city search and results](docs/screenshots/home.png)
 
 ![Forecast page for Gurgaon](docs/screenshots/forecast.png)
