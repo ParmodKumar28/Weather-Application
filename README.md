@@ -1,71 +1,64 @@
-# 🌤️ AuraSky — Live Atmosphere & Weather Directory
+# Dhoopchaon
 
-**AuraSky** is a modern, responsive web application for exploring real-time weather forecasts, atmospheric metrics, and city telemetry across India and global destinations. Built with React, Tailwind CSS, and an iOS 18 Liquid Glassmorphic design system, AuraSky delivers condition-driven dynamic backgrounds, particle animations, and high-accuracy GPS geolocation.
+**धूप-छाँव, "sunshine and shade".** A React weather app with current conditions, hourly and 7-day forecasts for cities in India and around the world.
 
----
+Built as a personal learning project.
 
-## ✨ Key Features
+![Home page with city search and results](docs/screenshots/home.png)
 
-- 📍 **GPS Geolocation & Reverse Geocoding**: Automatically detects your exact latitude & longitude with reverse geocoding to resolve your city, state, and country name.
-- 🌊 **iOS 18 Liquid Glassmorphism**: Frosted glass cards, sticky nav bar blur (`backdrop-blur-2xl`), and un-boxed Apple Weather-style floating telemetry cards.
-- 🌧️ **Dynamic Atmosphere Backgrounds**: Real-time condition-matched photography with animated CSS particle overlays:
-  - 🌧️ **Rain & Drizzle**: Animated falling raindrops + stormy sky photography
-  - ☀️ **Clear Sky**: Golden sunlight photography + warm bokeh glow
-  - ☁️ **Cloudy & Fog**: Mountain cloudscape + animated drifting clouds
-  - ⚡ **Thunderstorm**: Electric lightning flash pulses
-  - ❄️ **Snow**: Falling snowflakes + winter photography
-- 🇮🇳 **Indian States Directory & Metro Strip**: Quick 1-click filter strip for 36 Indian states (Maharashtra, Delhi, Punjab, Karnataka, etc.) and major metro highlights.
-- 🔍 **Debounced City Search & Autocomplete**: Search global cities with 300ms input debounce and keyboard shortcuts (`/` to search, `Esc` to clear).
-- 📊 **Grid & Table View Switcher**: Toggle between floating liquid glass grid cards and a sortable data table (by City, Population, Coordinates, Timezone).
-- 🌡️ **Today's Temperature Range Bar**: Sleek temperature spectrum bar with glowing unclipped thumb indicator, low/high metrics, and feels-like badge.
+![Forecast page for Gurgaon](docs/screenshots/forecast.png)
 
----
+## Features
 
-## 🛠️ Tech Stack
+- Search by city or country, or browse the cities of an Indian state
+- Grid and sortable table views
+- Forecast page with current conditions, the next 24 hours and 7 days, shareable by link
+- Animated background that follows the weather and time of day
+- "Use my location", asked for only when you click it
+- Keyboard shortcuts: `/` focuses search, `Esc` clears it
 
-- **Frontend**: React 18, React Router v6
-- **Styling**: Tailwind CSS, Custom Glassmorphic Tokens (`liquid-glass-card`, `liquid-glass-nav`)
-- **Icons**: FontAwesome 6, React Feather
-- **Weather API**: Open-Meteo Forecast API *(Keyless, High Precision)*
-- **City Search API**: Opendatasoft GeoNames v2.1 API *(Keyless)*
-- **Reverse Geocoding**: BigDataCloud Reverse Geocode API *(Keyless)*
+## Technical notes
 
----
+- Search is debounced, and outdated requests are cancelled so an older result can't overwrite a newer one.
+- Forecast times are shown in the city's own timezone, not the visitor's.
+- The search term is kept in the URL, so it survives navigating back from a forecast.
+- Animations respect the system's reduce motion setting.
+- A Content Security Policy and other security headers are set in `netlify.toml`.
 
-## 🚀 Quick Start
+## Stack
 
-### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) (v14+ recommended) installed on your system.
+React 18, React Router 7, Vite, Tailwind CSS, Font Awesome, Vitest.
 
-### Installation
+No API keys are needed. Data comes from [Open-Meteo](https://open-meteo.com/) (weather), [Opendatasoft GeoNames](https://public.opendatasoft.com/) (cities) and [BigDataCloud](https://www.bigdatacloud.com/) (reverse geocoding).
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/ParmodKumar28/Weather-Application.git
-   cd Weather-Application
-   ```
+## Run locally
 
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+Requires Node 20.19 or newer.
 
-3. **Start the development server**:
-   ```bash
-   npm start
-   ```
+```bash
+npm install
+npm start
+```
 
-4. Open your browser and navigate to `http://localhost:3000`.
+The app runs at http://localhost:3000.
 
----
+```bash
+npm test        # unit tests
+npm run build   # production build in build/
+```
 
-## ⌨️ Keyboard Shortcuts
+## Project structure
 
-- <kbd>/</kbd> — Focus main search autocomplete input from anywhere on the page
-- <kbd>Esc</kbd> — Clear search input or state filter
+```
+src/
+  components/   UI, grouped by cities, weather and layout
+  pages/        Home and forecast routes
+  hooks/        City search, geolocation and card tilt
+  services/     API calls
+  constants/    Indian states and weather codes
+  utils/        Formatting and URL helpers
+```
 
----
+## License
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+[MIT](LICENSE) © 2026 Parmod Kumar

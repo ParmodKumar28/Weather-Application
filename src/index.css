@@ -1,247 +1,46 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-}
-
-html, body {
-  height: 100%;
-  width: 100%;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: #f8fafc;
-  color: #090d16;
-  overflow-x: hidden;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Outfit', 'Inter', sans-serif;
-}
-
-.font-mono-code {
-  font-family: 'JetBrains Mono', monospace;
-}
-
-/* Keyframe Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+@layer base {
+  body {
+    @apply bg-slate-50 font-sans text-slate-900 antialiased selection:bg-blue-500/25;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  ::-webkit-scrollbar {
+    @apply h-2.5 w-2.5;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  /* The transparent border insets the thumb, giving a floating pill. */
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full border-[3px] border-solid border-transparent bg-slate-500/40 bg-clip-padding hover:bg-slate-500/70;
+  }
+
+  /* Firefox only: in Chrome these properties would override the styles above. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgb(100 116 139 / 0.4) transparent;
+    }
   }
 }
 
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.6;
-    transform: scale(1);
+@layer components {
+  .card {
+    @apply rounded-3xl border border-white/70 bg-white/75 shadow-[0_8px_30px_rgb(15_23_42/0.07)] backdrop-blur-xl backdrop-saturate-150;
   }
-  50% {
-    opacity: 0.9;
-    transform: scale(1.05);
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/70 bg-white/75 px-4 py-2 text-sm font-medium text-slate-700 shadow-sm backdrop-blur-xl transition duration-300 ease-spring hover:bg-white active:scale-95 disabled:opacity-60;
   }
-}
 
-/* Full-Screen Weather Atmosphere Animations */
-@keyframes fallRain {
-  0% {
-    transform: translateY(-120px) translateX(0);
-    opacity: 0;
+  .card-hover {
+    @apply transition duration-300 ease-spring hover:-translate-y-1 hover:bg-white/95 hover:shadow-[0_16px_40px_rgb(15_23_42/0.13)] active:scale-[0.98] motion-reduce:transform-none;
   }
-  30% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: translateY(105vh) translateX(-20px);
-    opacity: 0.2;
-  }
-}
-
-@keyframes driftCloud {
-  0% {
-    transform: translateX(-30%);
-  }
-  50% {
-    transform: translateX(30%);
-  }
-  100% {
-    transform: translateX(-30%);
-  }
-}
-
-@keyframes floatGlow {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-    opacity: 0.4;
-  }
-  50% {
-    transform: translateY(-20px) scale(1.1);
-    opacity: 0.8;
-  }
-}
-
-@keyframes fallSnow {
-  0% {
-    transform: translateY(-50px) rotate(0deg);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateY(105vh) rotate(360deg);
-    opacity: 0.2;
-  }
-}
-
-@keyframes lightningFlash {
-  0%, 92%, 100% {
-    opacity: 0;
-  }
-  93%, 95% {
-    opacity: 0.35;
-  }
-  94% {
-    opacity: 0.7;
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 4s ease-in-out infinite;
-}
-
-.animate-rain {
-  animation: fallRain 1.2s linear infinite;
-}
-
-.animate-drift-cloud {
-  animation: driftCloud 35s ease-in-out infinite;
-}
-
-.animate-float-glow {
-  animation: floatGlow 6s ease-in-out infinite;
-}
-
-.animate-snow {
-  animation: fallSnow 4s linear infinite;
-}
-
-.animate-lightning {
-  animation: lightningFlash 8s ease-in-out infinite;
-}
-
-
-
-/* iOS 18 Liquid Glassmorphism System */
-.liquid-glass-nav {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.04);
-}
-
-.liquid-glass-card {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.04), 0 4px 6px -2px rgba(15, 23, 42, 0.02);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.liquid-glass-card:hover {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(96, 165, 250, 0.9);
-  transform: translateY(-3px);
-  box-shadow: 0 20px 35px -5px rgba(37, 99, 235, 0.12), 0 8px 12px -6px rgba(37, 99, 235, 0.06);
-}
-
-.liquid-glass-pill {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
-}
-
-/* Vibrant Editorial Pro Cards */
-.editorial-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.03), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
-}
-
-
-.editorial-card-hover {
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.editorial-card-hover:hover {
-  border-color: #60a5fa;
-  transform: translateY(-3px);
-  box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.1), 0 8px 10px -6px rgba(37, 99, 235, 0.05);
-}
-
-.editorial-header {
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.editorial-input {
-  background-color: #ffffff;
-  border: 1.5px solid #cbd5e1;
-  color: #090d16;
-}
-
-.editorial-input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f8fafc;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #94a3b8;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
-}
-
-/* Horizontal Scrollbar hide utility */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
